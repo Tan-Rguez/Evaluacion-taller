@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluación del Taller — Trauma, Regulación y Presencia Segura</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --oxido:    #b84c2c;
+    --oxido-l:  #f5e0d8;
+    --salvia:   #4a6741;
+    --salvia-l: #e2eed e;
+    --ciruela:  #5e3060;
+    --ciruela-l:#ecdde f;
+    --dorado:   #c9923a;
+    --dorado-l: #faecd4;
+    --ink:      #1a1410;
+    --crema:    #faf7f2;
+    --warm:     #f5efe6;
+    --gris:     #7a6e64;
+    --borde:    #d4c8ba;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink);
+    padding: 56px 40px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 340px; height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(184,76,44,0.18) 0%, transparent 70%);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(74,103,65,0.14) 0%, transparent 70%);
+  }
+  .hero-inner { max-width: 640px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 3px;
+    text-transform: uppercase; color: #c9923a;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-family: 'Lora', serif;
+    font-size: clamp(26px, 5vw, 40px);
+    font-weight: 600; color: white;
+    line-height: 1.2; margin-bottom: 14px;
+  }
+  .hero h1 em { font-style: italic; color: #f0d0c4; }
+  .hero p {
+    font-size: 14px; color: #999;
+    line-height: 1.7; max-width: 480px;
+  }
+  .progress-wrap {
+    margin-top: 28px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .progress-bar-bg {
+    flex: 1; height: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px; overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%; width: 0%;
+    background: var(--oxido);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+  .progress-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; color: #666;
+    min-width: 52px; text-align: right;
+  }
+
+  /* ── FORM ── */
+  .form-wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  .seccion-titulo {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gris);
+    margin: 48px 0 20px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--borde);
+  }
+
+  /* ── PREGUNTA ── */
+  .pregunta {
+    background: white;
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 16px;
+    border: 1px solid var(--borde);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .pregunta:focus-within {
+    border-color: var(--oxido);
+    box-shadow: 0 0 0 3px rgba(184,76,44,0.08);
+  }
+  .pregunta-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--oxido);
+    margin-bottom: 8px;
+  }
+  .pregunta label {
+    display: block;
+    font-size: 15px; font-weight: 500;
+    color: var(--ink);
+    line-height: 1.5;
+    margin-bottom: 18px;
+  }
+  .pregunta label em {
+    font-style: italic;
+    color: var(--gris);
+    font-weight: 400;
+    font-size: 13px;
+    display: block;
+    margin-top: 4px;
+  }
+
+  /* ── ESTRELLAS ── */
+  .estrellas {
+    display: flex; gap: 8px;
+    flex-wrap: wrap;
+  }
+  .estrella-btn {
+    background: none; border: none; cursor: pointer;
+    padding: 0; line-height: 1;
+    font-size: 32px;
+    transition: transform 0.15s;
+    filter: grayscale(1) opacity(0.35);
+  }
+  .estrella-btn:hover,
+  .estrella-btn.active {
+    filter: grayscale(0) opacity(1);
+    transform: scale(1.15);
+  }
+  .estrella-etiquetas {
+    display: flex; justify-content: space-between;
+    margin-top: 8px;
+  }
+  .estrella-etiquetas span {
+    font-size: 10px; color: var(--gris);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ── SEMÁFORO ── */
+  .semaforo-opts {
+    display: flex; gap: 10px; flex-wrap: wrap;
+  }
+  .semaforo-btn {
+    flex: 1; min-width: 80px;
+    padding: 14px 10px;
+    border-radius: 10px;
+    border: 2px solid var(--borde);
+    background: white; cursor: pointer;
+    text-align: center;
+    transition: all 0.18s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .semaforo-btn .s-emoji { font-size: 22px; display: block; margin-bottom: 5px; }
+  .semaforo-btn .s-label { font-size: 11px; color: var(--gris); font-weight: 500; }
+  .semaforo-btn:hover { transform: translateY(-2px); }
+  .semaforo-btn.sel-verde  { border-color: #4a6741; background: #e2eede; }
+  .semaforo-btn.sel-azul   { border-color: #2d3a6b; background: #c8cfea; }
+  .semaforo-btn.sel-rojo   { border-color: #b84c2c; background: #f5e0d8; }
+
+  /* ── OPCIONES MÚLTIPLE ── */
+  .opcion-lista { display: flex; flex-direction: column; gap: 8px; }
+  .opcion-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--borde);
+    cursor: pointer;
+    transition: all 0.18s;
+    font-size: 14px; color: var(--ink);
+    background: white;
+  }
+  .opcion-item:hover { border-color: var(--oxido); background: var(--oxido-l); }
+  .opcion-item.seleccionada { border-color: var(--oxido); background: var(--oxido-l); font-weight: 500; }
+  .opcion-item input { display: none; }
+  .opcion-circulo {
+    width: 18px; height: 18px; border-radius: 50%;
+    border: 2px solid var(--borde);
+    flex-shrink: 0; transition: all 0.18s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .opcion-item.seleccionada .opcion-circulo {
+    border-color: var(--oxido);
+    background: var(--oxido);
+  }
+  .opcion-item.seleccionada .opcion-circulo::after {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%; background: white;
+  }
+
+  /* MULTI SELECT (checkbox style) */
+  .opcion-item.multi .opcion-circulo { border-radius: 4px; }
+  .opcion-item.multi.seleccionada .opcion-circulo::after {
+    content: '✓';
+    color: white; font-size: 10px; font-weight: 700;
+    width: auto; height: auto;
+    border-radius: 0; background: none;
+  }
+
+  /* ── SLIDER ── */
+  .slider-wrap { padding: 4px 0; }
+  .slider-input {
+    width: 100%; -webkit-appearance: none;
+    height: 6px; border-radius: 3px;
+    background: linear-gradient(to right, var(--oxido) 0%, var(--oxido) 50%, var(--borde) 50%);
+    outline: none; cursor: pointer;
+  }
+  .slider-input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--oxido);
+    border: 3px solid white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    cursor: pointer;
+  }
+  .slider-labels {
+    display: flex; justify-content: space-between;
+    margin-top: 8px;
+  }
+  .slider-labels span { font-size: 11px; color: var(--gris); font-family: 'DM Mono', monospace; }
+  .slider-valor {
+    text-align: center; margin-top: 10px;
+    font-family: 'Lora', serif;
+    font-size: 28px; font-weight: 600;
+    color: var(--oxido);
+  }
+
+  /* ── TEXTAREA ── */
+  .textarea-field {
+    width: 100%; min-height: 110px;
+    border: 1.5px solid var(--borde);
+    border-radius: 10px; padding: 14px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; color: var(--ink);
+    resize: vertical; outline: none;
+    background: white; line-height: 1.6;
+    transition: border-color 0.2s;
+  }
+  .textarea-field:focus { border-color: var(--oxido); }
+  .textarea-field::placeholder { color: #bbb; }
+
+  /* ── TESTIMONIO ESPECIAL ── */
+  .testimonio-card {
+    background: var(--ink);
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 16px;
+    position: relative; overflow: hidden;
+  }
+  .testimonio-card::before {
+    content: '"';
+    font-family: 'Lora', serif;
+    font-size: 120px; color: rgba(255,255,255,0.05);
+    position: absolute; top: -10px; left: 16px;
+    line-height: 1; pointer-events: none;
+  }
+  .testimonio-card .pregunta-num { color: var(--dorado); }
+  .testimonio-card label { color: white; }
+  .testimonio-card label em { color: #888; }
+  .testimonio-card .textarea-field {
+    background: rgba(255,255,255,0.06);
+    border-color: rgba(255,255,255,0.12);
+    color: white;
+  }
+  .testimonio-card .textarea-field::placeholder { color: #555; }
+  .testimonio-card .textarea-field:focus { border-color: var(--dorado); }
+  .contador { font-size: 11px; color: #555; text-align: right; margin-top: 6px; font-family: 'DM Mono', monospace; }
+  .testimonio-card .contador { color: #555; }
+
+  /* ── SUBMIT ── */
+  .submit-wrap {
+    text-align: center;
+    padding-top: 16px;
+  }
+  .btn-submit {
+    background: var(--oxido);
+    color: white; border: none;
+    padding: 16px 48px;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px; font-weight: 600;
+    cursor: pointer; letter-spacing: 0.5px;
+    transition: all 0.2s;
+    box-shadow: 0 4px 16px rgba(184,76,44,0.3);
+  }
+  .btn-submit:hover {
+    background: #9a3e22;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(184,76,44,0.4);
+  }
+  .btn-submit:active { transform: translateY(0); }
+  .aviso-anon {
+    margin-top: 14px;
+    font-size: 12px; color: var(--gris);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── GRACIAS ── */
+  .gracias {
+    display: none;
+    text-align: center;
+    padding: 80px 32px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .gracias.visible { display: block; }
+  .gracias-icono { font-size: 52px; margin-bottom: 20px; }
+  .gracias h2 {
+    font-family: 'Lora', serif;
+    font-size: 28px; font-weight: 600;
+    margin-bottom: 12px; color: var(--ink);
+  }
+  .gracias p { font-size: 15px; color: var(--gris); line-height: 1.7; }
+  .gracias .firma {
+    margin-top: 28px;
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 14px; color: var(--gris);
+  }
+
+  /* ── RESUMEN (para facilitadora) ── */
+  .resumen-wrap {
+    display: none;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+  .resumen-wrap.visible { display: block; }
+  .resumen-titulo {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--gris);
+    margin-bottom: 20px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--borde);
+  }
+  .resumen-item {
+    background: white; border-radius: 10px;
+    padding: 16px 20px; margin-bottom: 10px;
+    border-left: 3px solid var(--oxido);
+  }
+  .resumen-item .ri-label { font-size: 11px; color: var(--gris); margin-bottom: 4px; font-family: 'DM Mono', monospace; }
+  .resumen-item .ri-valor { font-size: 14px; color: var(--ink); font-weight: 500; }
+
+  @media (max-width: 480px) {
+    .hero { padding: 40px 24px 36px; }
+    .form-wrap { padding: 32px 16px 60px; }
+    .semaforo-btn .s-emoji { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Evaluación · Casa Hogar</div>
+    <h1>Trauma, Regulación<br>y <em>Presencia Segura</em></h1>
+    <p>Tu opinión nos ayuda a mejorar y a seguir construyendo espacios de aprendizaje que valgan la pena. Toma solo 3 minutos.</p>
+    <div class="progress-wrap">
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+      <div class="progress-label" id="progress-label">0 / 10</div>
+    </div>
+  </div>
+</div>
+
+<!-- FORMULARIO -->
+<div class="form-wrap" id="form-wrap">
+
+  <!-- SECCIÓN 1: EXPERIENCIA GENERAL -->
+  <div class="seccion-titulo">01 · Experiencia general</div>
+
+  <!-- P1: Semáforo de cómo llegaron vs cómo se van -->
+  <div class="pregunta">
+    <div class="pregunta-num">Pregunta 01</div>
+    <label>¿En qué color llegaste al taller hoy y en qué color te vas?
+      <em>Piensa en tu semáforo interior — verde, azul o rojo.</em>
+    </label>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+      <div>
+        <div style="font-size:11px;color:var(--gris);font-family:'DM Mono',monospace;margin-bottom:8px;letter-spacing:1px;">LLEGUÉ EN...</div>
+        <div class="semaforo-opts" id="llegue">
+          <button class="semaforo-btn" onclick="selSemaforo('llegue',this,'sel-verde')"><span class="s-emoji">🟢</span><span class="s-label">Verde</span></button>
+          <button class="semaforo-btn" onclick="selSemaforo('llegue',this,'sel-azul')"><span class="s-emoji">🔵</span><span class="s-label">Azul</span></button>
+          <button class="semaforo-btn" onclick="selSemaforo('llegue',this,'sel-rojo')"><span class="s-emoji">🔴</span><span class="s-label">Rojo</span></button>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px;color:var(--gris);font-family:'DM Mono',monospace;margin-bottom:8px;letter-spacing:1px;">ME VOY EN...</div>
+        <div class="semaforo-opts" id="mevoy">
+          <button class="semaforo-btn" onclick="selSemaforo('mevoy',this,'sel-verde')"><span class="s-emoji">🟢</span><span class="s-label">Verde</span></button>
+          <button class="semaforo-btn" onclick="selSemaforo('mevoy',this,'sel-azul')"><span class="s-emoji">🔵</span><span class="s-label">Azul</span></button>
+          <button class="semaforo-btn" onclick="selSemaforo('mevoy',this,'sel-rojo')"><span class="s-emoji">🔴</span><span class="s-label">Rojo</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- P2: Valoración general estrellas -->
+  <div class="pregunta">
+    <div class="pregunta-num">Pregunta 02</div>
+    <label>¿Cómo valorarías el taller en general?</label>
+    <div class="estrellas" id="estrellas-general">
+      <button class="estrella-btn" onclick="selEstrellas('estrellas-general',1)">⭐</button>
+      <button class="estrella-btn" onclick="selEstrellas('estrellas-general',2)">⭐</button>
+      <button class="estrella-btn" onclick="selEstrellas('estrellas-general',3)">⭐</button>
+      <button class="estrella-btn" onclick="selEstrellas('estrellas-general',4)">⭐</button>
+      <button class="estrella-btn" onclick="selEstrellas('estrellas-general',5)">⭐</button>
+    </div>
+    <div class="estrella-etiquetas">
+      <span>Mejorable</span>
+      <span>Excelente</span>
+    </div>
+  </div>
+
+  <!-- P3: Qué fue lo más valioso -->
+  <div class="pregunta">
+    <div class="pregunta-num">Pregunta 03</div>
+    <label>¿Qué fue lo más valioso para ti de este taller?
+      <em>Puedes elegir más de una opción.</em>
+    </label>
+    <div class="opcion-lista" id="p3">
+      <label class="opcion-item multi" onclick="toggleMulti(this)"><input type="checkbox"><div class="opcion-circulo"></div>Entender el trauma desde el sistema nervioso</label>
+      <label class="opcion-item multi" onclick="toggleMulti(this)"><input type="checkbox"><div class="opcion-circulo"></div>Reencuadrar las conductas de los niños</label>
+      <label class="opcion-item multi" onclick="toggleMulti(this)"><input type="checkbox"><div class="opcion-circulo"></div>Las herramientas prácticas de regulación</label>
+      <label class="opcion-item multi" onclick="toggleMulti(this)"><input type="checkbox"><div class="opcion-circulo"></div>El espacio para reflexionar sobre mi propio estado</label>
+      <label class="opcion-item multi" onclick="toggleMulti(this)"><input type="checkbox"><div class="opcion-circulo"></div>La conexión con mis compañeros/as de equipo</label>
+      <label class="opcion-item multi" onclick="toggleMulti(this)"><input type="checkbox"><div class="opcion-circulo"></div>El tema del desgaste y autocuidado</label>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 2: APRENDIZAJE -->
+  <div class="seccion-titulo">02 · Aprendizaje y aplicación</div>
+
+  <!-- P4: Slider aplicación -->
+  <div class="pregunta">
+    <div class="pregunta-num">Pregunta 04</div>
+    <label>¿Qué tan probable es que apliques algo de lo aprendido en tu trabajo diario?</label>
+    <div class="slider-wrap">
+      <input type="range" class="slider-input" id="slider-aplicacion"
+        min="0" max="10" value="5"
+        oninput="updateSlider(this,'val-aplicacion')">
+      <div class="slider-labels"><span>Poco probable</span><span>Muy probable</span></div>
+      <div class="slider-valor" id="val-aplicacion">5</div>
+    </div>
+  </div>
+
+  <!-- P5: Herramienta favorita -->
+  <div class="pregunta">
+    <div class="pregunta-num">Pregunta 05</div>
+    <label>¿Cuál herramienta de regulación te llevás "en el bolsillo"?
+      <em>La que más quieres practicar esta semana.</em>
+    </label>
+    <div class="opcion-lista" id="p5">
+      <label class="opcion-item" onclick="selOpcion(this,'p5')"><input type="radio" name="p5"><div class="opcion-circulo"></div>👁️ Orientación</label>
+      <label class="opcion-item" onclick="selOpcion(this,'p5')"><input type="radio" name="p5"><div class="opcion-circulo"></div>🌬️ Respiración reguladora</label>
+      <label class="opcion-item" onclick="selOpcion(this,'p5')"><input type="radio" name="p5"><div class="opcion-circulo"></div>🤲 Anclaje sensorial</label>
+      <label class="opcion-item" onclick="selOpcion(this,'p5')"><input type="radio" name="p5"><div class="opcion-circulo"></div>🏃 Movimiento y descarga</label>
+      <label class="opcion-item" onclick="selOpcion(this,'p5')"><input type="radio" name="p5"><div class="opcion-circulo"></div>💚 Mi recurso ventral</label>
+      <label class="opcion-item" onclick="selOpcion(this,'p5')"><input type="radio" name="p5"><div class="opcion-circulo"></div>🎵 La voz reguladora</label>
+    </div>
+  </div>
+
+  <!-- P6: Concepto que más impactó -->
+  <div class="pregunta">
+    <div class="pregunta-num">Pregunta 06</div>
+    <label>¿Qué concepto o idea del taller cambió o amplió tu forma de ver tu trabajo?
+      <em>Escribe libremente, no hay respuesta incorrecta.</em>
+    </label>
+    <textarea class="textarea-field" id="p6" placeholder="Lo que más me hizo pensar fue..." rows="3" oninput="updateContador(this,'cnt6',120)"></textarea>
+    <div class="contador" id="cnt6">0 / 120</div>
+  </div>
+
+  <!-- SECCIÓN 3: FACILITACIÓN Y FORMATO -->
+  <div class="seccion-titulo">03 · Facilitación y formato</div>
+
+  <!-- P7: Valoración facilitadora -->
+  <div class="pregunta">
+    <div class="pregunta-num">Pregunta 07</div>
+    <label>¿Cómo valorarías la facilitación del taller?</label>
+    <div class="estrellas" id="estrellas-faci">
+      <button class="estrella-btn" onclick="selEstrellas('estrellas-faci',1)">⭐</button>
+      <button class="estrella-btn" onclick="selEstrellas('estrellas-faci',2)">⭐</button>
+      <button class="estrella-btn" onclick="selEstrellas('estrellas-faci',3)">⭐</button>
+      <button class="estrella-btn" onclick="selEstrellas('estrellas-faci',4)">⭐</button>
+      <button class="estrella-btn" onclick="selEstrellas('estrellas-faci',5)">⭐</button>
+    </div>
+    <div class="estrella-etiquetas">
+      <span>Mejorable</span>
+      <span>Excelente</span>
+    </div>
+  </div>
+
+  <!-- P8: Formato -->
+  <div class="pregunta">
+    <div class="pregunta-num">Pregunta 08</div>
+    <label>¿El tiempo y el formato del taller te parecieron adecuados?</label>
+    <div class="opcion-lista" id="p8">
+      <label class="opcion-item" onclick="selOpcion(this,'p8')"><input type="radio" name="p8"><div class="opcion-circulo"></div>Sí, estuvo muy bien distribuido</label>
+      <label class="opcion-item" onclick="selOpcion(this,'p8')"><input type="radio" name="p8"><div class="opcion-circulo"></div>Faltó más tiempo para práctica</label>
+      <label class="opcion-item" onclick="selOpcion(this,'p8')"><input type="radio" name="p8"><div class="opcion-circulo"></div>Faltó más tiempo para teoría</label>
+      <label class="opcion-item" onclick="selOpcion(this,'p8')"><input type="radio" name="p8"><div class="opcion-circulo"></div>Me hubiera gustado más espacio para compartir</label>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 4: CIERRE -->
+  <div class="seccion-titulo">04 · Para terminar</div>
+
+  <!-- P9: Recomendación -->
+  <div class="pregunta">
+    <div class="pregunta-num">Pregunta 09</div>
+    <label>¿Recomendarías este taller a otras personas que trabajan con infancia?</label>
+    <div class="opcion-lista" id="p9">
+      <label class="opcion-item" onclick="selOpcion(this,'p9')"><input type="radio" name="p9"><div class="opcion-circulo"></div>💯 Definitivamente sí</label>
+      <label class="opcion-item" onclick="selOpcion(this,'p9')"><input type="radio" name="p9"><div class="opcion-circulo"></div>👍 Probablemente sí</label>
+      <label class="opcion-item" onclick="selOpcion(this,'p9')"><input type="radio" name="p9"><div class="opcion-circulo"></div>🤔 Tendría que pensarlo</label>
+      <label class="opcion-item" onclick="selOpcion(this,'p9')"><input type="radio" name="p9"><div class="opcion-circulo"></div>No por ahora</label>
+    </div>
+  </div>
+
+  <!-- P10: TESTIMONIO -->
+  <div class="testimonio-card pregunta">
+    <div class="pregunta-num">Pregunta 10</div>
+    <label>¿Qué le dirías a un colega que está considerando tomar este taller?
+      <em>Tu voz importa — si lo autorizas, puede ser compartido como testimonio.</em>
+    </label>
+    <textarea class="textarea-field" id="p10" placeholder="&quot;Lo que más me sorprendió fue...&quot;" rows="4" oninput="updateContador(this,'cnt10',200)"></textarea>
+    <div class="contador" id="cnt10">0 / 200</div>
+    <div style="margin-top:14px; display:flex; align-items:center; gap:10px;">
+      <input type="checkbox" id="autorizo" style="width:16px;height:16px;accent-color:var(--dorado);cursor:pointer;">
+      <label for="autorizo" style="font-size:12px;color:#888;cursor:pointer;margin:0;font-weight:400;">Autorizo que mi respuesta sea compartida como testimonio anónimo</label>
+    </div>
+  </div>
+
+  <!-- SUBMIT -->
+  <div class="submit-wrap">
+    <button class="btn-submit" onclick="enviarForm()">Enviar evaluación →</button>
+    <div class="aviso-anon">🔒 Respuestas anónimas · Solo la facilitadora ve los resultados</div>
+  </div>
+
+</div><!-- fin form-wrap -->
+
+<!-- PANTALLA DE GRACIAS -->
+<div class="gracias" id="gracias">
+  <div class="gracias-icono">🌿</div>
+  <h2>¡Gracias por tu tiempo y honestidad!</h2>
+  <p>Tu retroalimentación ayuda a que este tipo de espacios sigan creciendo y llegando a más personas que trabajan con infancia.</p>
+  <p style="margin-top:12px;">Lo que aprendiste hoy vive ahora en tu cuerpo y en tu práctica. Recuerda: un adulto regulado tiene más para dar.</p>
+  <div class="firma">— Equipo Tres60 Consultoría</div>
+</div>
+
+<!-- RESUMEN PARA FACILITADORA (oculto hasta enviar) -->
+<div class="resumen-wrap" id="resumen">
+  <div class="resumen-titulo">📋 Resumen de respuestas — Solo visible para ti</div>
+  <div id="resumen-contenido"></div>
+</div>
+
+<script>
+  // Estado global
+  const respuestas = {
+    p1_llegue: null, p1_mevoy: null,
+    p2_general: null,
+    p3_valioso: [],
+    p4_aplicacion: 5,
+    p5_herramienta: null,
+    p6_concepto: '',
+    p7_faci: null,
+    p8_formato: null,
+    p9_recomendacion: null,
+    p10_testimonio: '',
+    p10_autoriza: false
+  };
+
+  let respondidas = 0;
+  const total = 10;
+
+  function actualizarProgress() {
+    let count = 0;
+    if (respuestas.p1_llegue && respuestas.p1_mevoy) count++;
+    if (respuestas.p2_general) count++;
+    if (respuestas.p3_valioso.length > 0) count++;
+    if (true) count++; // slider siempre tiene valor
+    if (respuestas.p5_herramienta) count++;
+    if (respuestas.p6_concepto.length > 2) count++;
+    if (respuestas.p7_faci) count++;
+    if (respuestas.p8_formato) count++;
+    if (respuestas.p9_recomendacion) count++;
+    if (respuestas.p10_testimonio.length > 2) count++;
+    respondidas = count;
+    const pct = (count / total) * 100;
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('progress-label').textContent = count + ' / ' + total;
+  }
+
+  function selSemaforo(grupo, btn, cls) {
+    const wrap = document.getElementById(grupo);
+    wrap.querySelectorAll('.semaforo-btn').forEach(b => {
+      b.classList.remove('sel-verde','sel-azul','sel-rojo');
+    });
+    btn.classList.add(cls);
+    const val = btn.querySelector('.s-label').textContent;
+    if (grupo === 'llegue') respuestas.p1_llegue = val;
+    else respuestas.p1_mevoy = val;
+    actualizarProgress();
+  }
+
+  function selEstrellas(id, n) {
+    const btns = document.querySelectorAll('#' + id + ' .estrella-btn');
+    btns.forEach((b, i) => b.classList.toggle('active', i < n));
+    if (id === 'estrellas-general') respuestas.p2_general = n;
+    else respuestas.p7_faci = n;
+    actualizarProgress();
+  }
+
+  function toggleMulti(el) {
+    el.classList.toggle('seleccionada');
+    const texto = el.textContent.trim();
+    const idx = respuestas.p3_valioso.indexOf(texto);
+    if (idx === -1) respuestas.p3_valioso.push(texto);
+    else respuestas.p3_valioso.splice(idx, 1);
+    actualizarProgress();
+  }
+
+  function selOpcion(el, grupo) {
+    document.querySelectorAll('#' + grupo + ' .opcion-item')
+      .forEach(o => o.classList.remove('seleccionada'));
+    el.classList.add('seleccionada');
+    const val = el.textContent.trim();
+    if (grupo === 'p5') respuestas.p5_herramienta = val;
+    else if (grupo === 'p8') respuestas.p8_formato = val;
+    else if (grupo === 'p9') respuestas.p9_recomendacion = val;
+    actualizarProgress();
+  }
+
+  function updateSlider(input, valId) {
+    const v = input.value;
+    document.getElementById(valId).textContent = v;
+    respuestas.p4_aplicacion = v;
+    // Update gradient
+    input.style.background = `linear-gradient(to right, var(--oxido) 0%, var(--oxido) ${v*10}%, var(--borde) ${v*10}%)`;
+    actualizarProgress();
+  }
+
+  function updateContador(el, cntId, max) {
+    const n = el.value.length;
+    document.getElementById(cntId).textContent = Math.min(n, max) + ' / ' + max;
+    if (el.id === 'p6') respuestas.p6_concepto = el.value;
+    if (el.id === 'p10') respuestas.p10_testimonio = el.value;
+    actualizarProgress();
+  }
+
+  function enviarForm() {
+    // Capturar valores finales
+    respuestas.p4_aplicacion = document.getElementById('slider-aplicacion').value;
+    respuestas.p6_concepto = document.getElementById('p6').value;
+    respuestas.p10_testimonio = document.getElementById('p10').value;
+    respuestas.p10_autoriza = document.getElementById('autorizo').checked;
+
+    // Ocultar form, mostrar gracias
+    document.getElementById('form-wrap').style.display = 'none';
+    document.getElementById('gracias').classList.add('visible');
+
+    // Mostrar resumen
+    mostrarResumen();
+    document.getElementById('resumen').classList.add('visible');
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function mostrarResumen() {
+    const items = [
+      { label: 'Semáforo — Llegué / Me voy', valor: `${respuestas.p1_llegue || '—'} → ${respuestas.p1_mevoy || '—'}` },
+      { label: 'Valoración general', valor: respuestas.p2_general ? '⭐'.repeat(respuestas.p2_general) : '—' },
+      { label: 'Lo más valioso', valor: respuestas.p3_valioso.length ? respuestas.p3_valioso.join(' · ') : '—' },
+      { label: 'Probabilidad de aplicación', valor: respuestas.p4_aplicacion + ' / 10' },
+      { label: 'Herramienta favorita', valor: respuestas.p5_herramienta || '—' },
+      { label: 'Concepto que más impactó', valor: respuestas.p6_concepto || '—' },
+      { label: 'Valoración facilitación', valor: respuestas.p7_faci ? '⭐'.repeat(respuestas.p7_faci) : '—' },
+      { label: 'Opinión sobre el formato', valor: respuestas.p8_formato || '—' },
+      { label: '¿Lo recomendarías?', valor: respuestas.p9_recomendacion || '—' },
+      { label: 'Testimonio', valor: (respuestas.p10_testimonio || '—') + (respuestas.p10_autoriza ? ' ✓ Autoriza compartir' : '') },
+    ];
+
+    const html = items.map(i => `
+      <div class="resumen-item">
+        <div class="ri-label">${i.label}</div>
+        <div class="ri-valor">${i.valor}</div>
+      </div>
+    `).join('');
+    document.getElementById('resumen-contenido').innerHTML = html;
+  }
+
+  // Init
+  actualizarProgress();
+</script>
+</body>
+</html>
